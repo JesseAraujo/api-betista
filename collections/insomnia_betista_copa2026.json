@@ -1,0 +1,300 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-06-12T12:00:00.000Z",
+  "__export_source": "api-betista-copa2026",
+  "resources": [
+    {
+      "_id": "wrk_betista_copa2026",
+      "_type": "workspace",
+      "name": "Betista Copa 2026 API",
+      "description": "Autenticacao, partidas, apostas e ranking - jogos do Brasil na Copa 2026."
+    },
+    {
+      "_id": "env_betista_base",
+      "_type": "environment",
+      "parentId": "wrk_betista_copa2026",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3000",
+        "auth_token": "",
+        "user_id": "bd31c1a3-0a7e-45f0-9de3-2f0bc69e7002",
+        "partida_id": "a1000001-0000-4000-8000-000000000002",
+        "partida_id_aberta": "a1000001-0000-4000-8000-000000000002",
+        "partida_id_finalizada": "a1000001-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "_id": "fld_health",
+      "_type": "request_group",
+      "parentId": "wrk_betista_copa2026",
+      "name": "Health",
+      "description": "Verificacao de saude da API e banco."
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "parentId": "wrk_betista_copa2026",
+      "name": "Auth",
+      "description": "Cadastro, login e recuperacao de senha."
+    },
+    {
+      "_id": "fld_partidas",
+      "_type": "request_group",
+      "parentId": "wrk_betista_copa2026",
+      "name": "Partidas",
+      "description": "Listagem, criacao (admin) e finalizacao de placar."
+    },
+    {
+      "_id": "fld_apostas",
+      "_type": "request_group",
+      "parentId": "wrk_betista_copa2026",
+      "name": "Apostas",
+      "description": "Registrar apostas e consultar ultimas da rodada."
+    },
+    {
+      "_id": "fld_ranking",
+      "_type": "request_group",
+      "parentId": "wrk_betista_copa2026",
+      "name": "Ranking",
+      "description": "Classificacao por pontuacao total."
+    },
+    {
+      "_id": "req_health",
+      "_type": "request",
+      "parentId": "fld_health",
+      "name": "GET /health",
+      "method": "GET",
+      "url": "{{ base_url }}/health"
+    },
+    {
+      "_id": "req_health_db",
+      "_type": "request",
+      "parentId": "fld_health",
+      "name": "GET /health/db",
+      "method": "GET",
+      "url": "{{ base_url }}/health/db"
+    },
+    {
+      "_id": "req_register_multipart",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "POST /api/auth/register (com imagem)",
+      "method": "POST",
+      "url": "{{ base_url }}/api/auth/register",
+      "body": {
+        "mimeType": "multipart/form-data",
+        "params": [
+          { "name": "nome", "value": "Usuario Teste", "type": "text" },
+          { "name": "email", "value": "teste@betista.local", "type": "text" },
+          { "name": "login", "value": "usuario_teste", "type": "text" },
+          { "name": "senha", "value": "123456", "type": "text" },
+          { "name": "confirmaSenha", "value": "123456", "type": "text" },
+          { "name": "imagem", "value": "", "type": "file", "fileName": "" }
+        ]
+      },
+      "description": "Campo imagem e opcional. Selecione um arquivo JPEG/PNG/WEBP/GIF no Insomnia."
+    },
+    {
+      "_id": "req_register_json",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "POST /api/auth/register (sem imagem)",
+      "method": "POST",
+      "url": "{{ base_url }}/api/auth/register",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Usuario Teste\",\n  \"email\": \"teste@betista.local\",\n  \"login\": \"usuario_teste\",\n  \"senha\": \"123456\",\n  \"confirmaSenha\": \"123456\"\n}"
+      }
+    },
+    {
+      "_id": "req_login_maria",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "POST /api/auth/login (maria)",
+      "method": "POST",
+      "url": "{{ base_url }}/api/auth/login",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"login\": \"maria\",\n  \"senha\": \"abc123\"\n}"
+      },
+      "description": "Copie o authToken da resposta para a variavel auth_token do ambiente."
+    },
+    {
+      "_id": "req_login_admin",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "POST /api/auth/login (admin)",
+      "method": "POST",
+      "url": "{{ base_url }}/api/auth/login",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"login\": \"admin\",\n  \"senha\": \"123456\"\n}"
+      },
+      "description": "Usuario admin para criar partidas e informar placar final."
+    },
+    {
+      "_id": "req_login_joao",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "POST /api/auth/login (joao)",
+      "method": "POST",
+      "url": "{{ base_url }}/api/auth/login",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"login\": \"joao\",\n  \"senha\": \"senha@123\"\n}"
+      }
+    },
+    {
+      "_id": "req_logout",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "POST /api/auth/logout",
+      "method": "POST",
+      "url": "{{ base_url }}/api/auth/logout",
+      "headers": [
+        { "name": "x-auth-token", "value": "{{ auth_token }}" }
+      ]
+    },
+    {
+      "_id": "req_recuperar_senha",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "POST /api/auth/recuperar-senha",
+      "method": "POST",
+      "url": "{{ base_url }}/api/auth/recuperar-senha",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"maria@betista.local\"\n}"
+      }
+    },
+    {
+      "_id": "req_redefinir_senha",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "POST /api/auth/redefinir-senha",
+      "method": "POST",
+      "url": "{{ base_url }}/api/auth/redefinir-senha",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"TOKEN_DO_EMAIL\",\n  \"email\": \"maria@betista.local\",\n  \"senha\": \"novaSenha123\",\n  \"confirmaSenha\": \"novaSenha123\"\n}"
+      }
+    },
+    {
+      "_id": "req_partidas_list",
+      "_type": "request",
+      "parentId": "fld_partidas",
+      "name": "GET /api/partidas",
+      "method": "GET",
+      "url": "{{ base_url }}/api/partidas",
+      "description": "Lista todas as partidas com array de apostas."
+    },
+    {
+      "_id": "req_partidas_get",
+      "_type": "request",
+      "parentId": "fld_partidas",
+      "name": "GET /api/partidas/:id",
+      "method": "GET",
+      "url": "{{ base_url }}/api/partidas/{{ partida_id }}",
+      "description": "partida_id padrao: Brasil x Suica (aberta)."
+    },
+    {
+      "_id": "req_partidas_create",
+      "_type": "request",
+      "parentId": "fld_partidas",
+      "name": "POST /api/partidas (admin)",
+      "method": "POST",
+      "url": "{{ base_url }}/api/partidas",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "x-auth-token", "value": "{{ auth_token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"teamUm\": \"Brasil\",\n  \"teamVisitante\": \"Alemanha\",\n  \"rodada\": 2,\n  \"dataPartida\": \"2026-06-28 16:00:00\"\n}"
+      },
+      "description": "Requer login como admin (is_admin = 1)."
+    },
+    {
+      "_id": "req_partidas_placar",
+      "_type": "request",
+      "parentId": "fld_partidas",
+      "name": "PATCH /api/partidas/:id/placar (admin)",
+      "method": "PATCH",
+      "url": "{{ base_url }}/api/partidas/{{ partida_id_aberta }}/placar",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "x-auth-token", "value": "{{ auth_token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"placarBrasil\": 2,\n  \"placarVisitante\": 1\n}"
+      },
+      "description": "Informa placar final e calcula pontuacao das apostas automaticamente."
+    },
+    {
+      "_id": "req_partidas_aposta",
+      "_type": "request",
+      "parentId": "fld_partidas",
+      "name": "POST /api/partidas/:partidaId/apostas",
+      "method": "POST",
+      "url": "{{ base_url }}/api/partidas/{{ partida_id_aberta }}/apostas",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "x-auth-token", "value": "{{ auth_token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"placarBrasil\": 2,\n  \"placarVisitante\": 0\n}"
+      },
+      "description": "brasilVence e calculado automaticamente (placarBrasil > placarVisitante)."
+    },
+    {
+      "_id": "req_apostas_ultimas",
+      "_type": "request",
+      "parentId": "fld_apostas",
+      "name": "GET /api/apostas/ultimas",
+      "method": "GET",
+      "url": "{{ base_url }}/api/apostas/ultimas?rodada=1&limit=20",
+      "description": "Ultimas apostas da rodada. Omita rodada para usar a rodada atual automaticamente."
+    },
+    {
+      "_id": "req_apostas_minhas",
+      "_type": "request",
+      "parentId": "fld_apostas",
+      "name": "GET /api/apostas/minhas",
+      "method": "GET",
+      "url": "{{ base_url }}/api/apostas/minhas",
+      "headers": [
+        { "name": "x-auth-token", "value": "{{ auth_token }}" }
+      ]
+    },
+    {
+      "_id": "req_ranking",
+      "_type": "request",
+      "parentId": "fld_ranking",
+      "name": "GET /api/ranking",
+      "method": "GET",
+      "url": "{{ base_url }}/api/ranking?limit=50",
+      "description": "Ranking por pontuacao total. Dados de exemplo: Maria 4 pts, Admin 1 pt."
+    }
+  ]
+}
